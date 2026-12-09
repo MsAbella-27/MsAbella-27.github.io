@@ -153,7 +153,7 @@ if (calm || document.documentElement.classList.contains('booted')) {
   loader.remove(); start();
 } else {
   const fill = $('.loader-fill'), msg = $('.loader-msg');
-  const msgs = ['applying lip gloss...', 'compiling Java...', 'connecting to MySQL...', 'adding sparkles...', 'ready to slay!'];
+  const msgs = ['loading...', 'loading...', 'almost there...', 'welcome!', 'welcome!'];
   let p = 0, loaded = false;
   const t0 = performance.now();
   addEventListener('load', () => loaded = true);
@@ -166,8 +166,8 @@ if (calm || document.documentElement.classList.contains('booted')) {
     if (p < 100) return setTimeout(tick, 16);
     sessionStorage.setItem('booted', '1');
     // 1. cover swings open, 2. "Welcome" pops in, 3. everything zooms away into the site
-    setTimeout(() => loader.classList.add('open'), 250);
-    setTimeout(() => { loader.classList.add('done'); start(); setTimeout(() => loader.remove(), 800); }, 2300);
+    setTimeout(() => loader.classList.add('open'), 100);
+    setTimeout(() => { loader.classList.add('done'); start(); setTimeout(() => loader.remove(), 800); }, 900);
   })();
 }
 

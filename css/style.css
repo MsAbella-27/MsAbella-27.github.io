@@ -1136,3 +1136,38 @@ img, video, canvas { max-width: 100%; }
 .msg .gem { justify-self: stretch; font-size: 1.15rem; padding-block: 14px; text-align: center; }
 @media (max-width: 1000px) { .cdeco.c3 { display: none; } .c-card, .msg { rotate: 0deg; } }
 @media (max-width: 560px) { .cdeco { font-size: 1.8rem; } .cdeco.c1 { font-size: 2.2rem; left: 0; } .say-hi { right: 12px; } }
+
+/* ===== loader v3: simple ===== */
+.js:not(.booted) #loader { gap: 14px; background: #140609; clip-path: none; transition: opacity .6s ease; }
+#loader.done { opacity: 0; scale: 1; pointer-events: none; }
+.ld-name { margin: 0; font: clamp(2.6rem, 10vw, 4.4rem) "Cherry Bomb One", cursive; color: #ff3d7f; text-shadow: 0 4px 0 #4d1626; }
+.ld-name span { color: #f2c46d; margin-left: 4px; }
+#loader .loader-bar { width: min(240px, 60vw); height: 8px; padding: 0; border: 0; background: #2a0f17; box-shadow: none; }
+#loader .loader-fill { background: linear-gradient(90deg, #ff3d7f, #f2c46d); animation: none; }
+#loader .loader-msg { color: #ff9fbd; font-size: .95rem; }
+:root:not([data-theme="dark"]) .js:not(.booted) #loader { background: #fff3f2; }
+:root:not([data-theme="dark"]) .ld-name { color: #f10291; text-shadow: 0 4px 0 #ffcae4; }
+:root:not([data-theme="dark"]) #loader .loader-bar { background: #ffcae4; }
+:root:not([data-theme="dark"]) #loader .loader-msg { color: #89235b; }
+[data-theme="dark"] #loader { background: #140609 !important; }
+
+/* book: tighter pages, content centred so nothing looks empty */
+@media (min-width: 1101px) {
+  .book { aspect-ratio: 2 / 1.1; }
+  .face.back:not(.cover):not(.end) { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .face.front:not(.cover):not(.end) .pg-btns { margin-top: auto; }
+}
+
+/* loader v4: one line + bouncing hearts */
+.ld-name { font-size: clamp(1.8rem, 6.5vw, 3.2rem); text-align: center; line-height: 1.15; max-width: 14em; }
+#loader .loader-bar, #loader .loader-msg { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+.ld-hearts { display: flex; gap: 12px; margin: 6px 0 0; font-size: 1.8rem; color: #f2c46d; }
+.ld-hearts i { font-style: normal; display: inline-block; }
+:root:not([data-theme="dark"]) .ld-hearts { color: #f10291; }
+@media (prefers-reduced-motion: no-preference) {
+  .ld-hearts i { animation: ldbounce 1s ease-in-out infinite; }
+  .ld-hearts i:nth-child(2) { animation-delay: .15s; } .ld-hearts i:nth-child(3) { animation-delay: .3s; }
+  .ld-name { animation: ldpulse 1.6s ease-in-out infinite; }
+}
+@keyframes ldbounce { 0%, 100% { translate: 0 0; scale: 1; } 40% { translate: 0 -16px; scale: 1.25; } }
+@keyframes ldpulse { 50% { scale: 1.04; } }
