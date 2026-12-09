@@ -3,1086 +3,434 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rochelle Abella — Portfolio</title>
-<meta name="description" content="Cute & techie portfolio of Rochelle Abella, BSIT student.">
+<title>Rochelle Abella | Portfolio</title>
+<meta name="description" content="Portfolio of Rochelle Abella, BS Information Technology student at Davao del Norte State College.">
+<script>
+  document.documentElement.classList.add('js');
+  if (sessionStorage.getItem('booted')) document.documentElement.classList.add('booted');
+  // Dark "Black Cherry Glam" by default; remembers if a visitor switched to pink
+  document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600;700&family=Titan+One&family=Orbitron:wght@600;800&family=Space+Mono:wght@400;700&family=Special+Elite&family=Caveat:wght@600&family=Abril+Fatface&family=Rubik+Mono+One&family=Alfa+Slab+One&family=Bungee&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-<style>
-/* Cute + Techie Portfolio styles */
-:root {
-  --bg: #0b1020;
-  --bg-2: #121a36;
-  --ink: #eaf0ff;
-  --muted: #a8b3d1;
-  --mint: #7afcd1;
-  --cyan: #6be8ff;
-  --lilac: #c9b4ff;
-  --pink: #ffb3df;
-  --yellow: #ffe27a;
-  --accent: #ff6bcb;
-  --grid-line: rgba(122, 252, 209, 0.08);
-}
-
-body {
-  margin: 0;
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(107,232,255,0.15), transparent 60%),
-    radial-gradient(900px 500px at 100% 10%, rgba(255,107,203,0.12), transparent 60%),
-    radial-gradient(800px 500px at 50% 100%, rgba(201,180,255,0.12), transparent 60%),
-    var(--bg);
-  color: var(--ink);
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-  position: relative;
-}
-body::before {
-  content: "";
-  position: fixed; inset: 0;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 44px 44px;
-  pointer-events: none;
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
-  z-index: 0;
-}
-
-.portfolio h1,.portfolio h2,.portfolio h3,.portfolio h4 { font-family:'Fredoka',sans-serif; letter-spacing:-.5px; font-size: 55px; }
-.portfolio .mono { font-family:'JetBrains Mono', monospace; }
-.portfolio section { position: relative; z-index: 1; padding: 96px 0; }
-
-/* NAV */
-.nav-pill {
-  position: sticky; top: 16px; z-index: 50;
-  margin: 16px auto 0;
-  max-width: 980px;
-  background: rgba(18,26,54,.7);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(122,252,209,.18);
-  border-radius: 999px;
-  padding: 10px 18px;
-  display:flex; align-items:center; justify-content:space-between;
-  box-shadow: 0 10px 40px rgba(0,0,0,.35);
-}
-.nav-pill .brand { font-family:'Fredoka'; font-weight:700; color: var(--mint); }
-.nav-pill a { color: var(--ink); text-decoration:none; font-weight:500; padding: 6px 12px; border-radius: 999px; font-size: .92rem; }
-.nav-pill a:hover { background: rgba(107,232,255,.12); color: var(--cyan); }
-
-/* HERO */
-.hero-grid { display:grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items:center; }
-@media (max-width: 900px){ .hero-grid { grid-template-columns: 1fr; } }
-.tag-chip {
-  display:inline-flex; align-items:center; gap:8px;
-  background: rgba(107,232,255,.1); border:1px solid rgba(107,232,255,.3);
-  color: var(--cyan); padding: 6px 14px; border-radius: 999px; font-size:.85rem;
-  font-family:'JetBrains Mono', monospace;
-}
-.hero-title { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.05; font-weight:600; }
-.hero-title .grad { background: linear-gradient(135deg,var(--mint),var(--cyan) 40%,var(--lilac) 80%,var(--pink)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.hero-sub { color: var(--muted); font-size:1.1rem; max-width: 540px; }
-
-.btn-cute {
-  background: linear-gradient(135deg, var(--mint), var(--cyan));
-  color: #0b1020; font-weight:600; border:none;
-  padding: 12px 22px; border-radius: 14px;
-  box-shadow: 0 6px 0 rgba(107,232,255,.35), 0 12px 30px rgba(107,232,255,.25);
-  transition: transform .15s ease;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.btn-cute:hover { transform: translateY(-2px); color:#0b1020; }
-.btn-ghost {
-  background: transparent; color: var(--ink); border:1px solid rgba(201,180,255,.4);
-  padding: 12px 22px; border-radius: 14px; font-weight:500;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.btn-ghost:hover { background: rgba(201,180,255,.1); color: var(--lilac); }
-
-/* HERO ART */
-.hero-art {
-  position: relative; aspect-ratio: 1/1; max-width: 460px; margin: 0 auto;
-  display:grid; place-items:center;
-}
-.blob {
-  position:absolute; inset:0; border-radius: 50%;
-  background: conic-gradient(from 120deg, var(--cyan), var(--lilac), var(--pink), var(--mint), var(--cyan));
-  filter: blur(40px); opacity:.55; animation: spin 18s linear infinite;
-}
-.hero-portrait {
-  position: relative; z-index:2;
-  width: 92%; height: 92%; object-fit: contain;
-  filter: drop-shadow(0 30px 40px rgba(0,0,0,.45));
-}
-.portrait-frame {
-  position: relative; z-index:1;
-  width: 92%; height: 92%;
-  border-radius: 32px;
-  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
-  border: 1px dashed rgba(122,252,209,.4);
-  display:grid; place-items:center;
-}
-
-/* floating stickers */
-.sticker {
-  position:absolute; background: var(--bg-2); border:1px solid rgba(201,180,255,.25);
-  border-radius: 16px; padding: 10px 14px; font-family:'JetBrains Mono', monospace; font-size:.78rem;
-  color: var(--mint); box-shadow: 0 10px 30px rgba(0,0,0,.4);
-  display:flex; align-items:center; gap:8px; z-index:3;
-}
-.sticker i { font-size: 1.1rem; }
-.sticker.s1 { top: 4%; left: -6%; animation: float 5s ease-in-out infinite; }
-.sticker.s2 { top: 18%; right: -10%; color: var(--pink); animation: float 6s ease-in-out infinite reverse; }
-.sticker.s3 { bottom: 10%; left: -10%; color: var(--lilac); animation: float 7s ease-in-out infinite; }
-.sticker.s4 { bottom: 0%; right: -4%; color: var(--yellow); animation: float 5.5s ease-in-out infinite reverse; }
-
-@keyframes float { 0%,100%{ transform: translateY(0)} 50%{ transform: translateY(-12px)} }
-@keyframes spin { to { transform: rotate(360deg);} }
-
-/* Section heading */
-.section-eyebrow { color: var(--cyan); font-family:'JetBrains Mono', monospace; font-size:.85rem; letter-spacing:2px; text-transform:uppercase; }
-.section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight:600; }
-.section-title .accent { color: var(--mint); }
-
-/* Cards */
-.card-cute {
-  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
-  border: 1px solid rgba(201,180,255,.18);
-  border-radius: 30px;
-  padding: 24px;
-  color: var(--ink);
-  transition: transform .2s ease, border-color .2s ease;
-  position: relative;
-  overflow: hidden;
-}
-.card-cute:hover { transform: translateY(-4px); border-color: rgba(122,252,209,.45); }
-.card-cute .corner-dot { position:absolute; top:10px; right:10px; width:8px;height:8px;border-radius:50%; background:var(--mint); box-shadow:0 0 12px var(--mint); }
-
-/* About */
-.code-card {
-  background: #0d1430;
-  border: 1px solid rgba(107,232,255,.25);
-  border-radius: 18px;
-  font-family:'JetBrains Mono', monospace;
-  font-size:.88rem;
-  overflow:hidden;
-}
-.code-card .tb { display:flex; gap:6px; padding:10px 14px; background:#0a112a; border-bottom:1px solid rgba(255,255,255,.05);}
-.code-card .tb span { width:10px;height:10px;border-radius:50%; background:#ff6b8b; }
-.code-card .tb span:nth-child(2){ background: var(--yellow);}
-.code-card .tb span:nth-child(3){ background: var(--mint);}
-.code-card pre { margin:0; padding: 18px 22px; color: #d6e0ff; line-height:1.7; }
-.k { color: var(--pink); } .s { color: var(--mint); } .v { color: var(--cyan); } .c { color: #6a7aa8; }
-
-.info-tile {
-  background: rgba(122,252,209,.06);
-  border: 1px solid rgba(122,252,209,.2);
-  border-radius:14px; padding:14px 16px;
-}
-.info-tile i { color: var(--mint); }
-.info-tile .lbl { font-size:.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; }
-.info-tile .val { font-weight:600; }
-
-/* Toolkit */
-.tool-pill {
-  display:inline-flex; align-items:center; gap:8px;
-  padding: 8px 10px;
-  background: linear-gradient(135deg, rgba(107,232,255,.12), rgba(201,180,255,.12));
-  border:1px solid rgba(201,180,255,.25);
-  border-radius:999px; margin:6px; font-size:.92rem;
-  font-family:'JetBrains Mono', monospace;
-}
-.tool-pill i { color: var(--mint); }
-
-/* Projects */
-.project-card .img-wrap {
-  aspect-ratio: 16/10; border-radius: 16px; overflow:hidden; background: #0a112a;
-  border:1px solid rgba(255,255,255,.06); position:relative;
-}
-.project-card .img-wrap img { width:100%; height:100%; object-fit:cover; transition: transform .4s ease; }
-.project-card:hover .img-wrap img { transform: scale(1.06); }
-.project-card .swap {
-  position:absolute; bottom:10px; right:10px;
-  background: rgba(11,16,32,.85); color: var(--mint); border:1px solid rgba(122,252,209,.4);
-  border-radius: 10px; padding: 6px 10px; font-size:.78rem; cursor:pointer; font-family:'JetBrains Mono',monospace;
-}
-.project-card .swap input { display:none; }
-.tech-tag { font-size:.72rem; color: var(--cyan); border:1px solid rgba(107,232,255,.35); padding:3px 9px; border-radius:999px; margin-right:4px; font-family:'JetBrains Mono',monospace; }
-
-/* Certs */
-.cert-card { display:flex; gap:16px; align-items:flex-start; }
-.cert-icon {
-  width:54px;height:54px;border-radius:14px; display:grid;place-items:center;
-  background: linear-gradient(135deg, var(--lilac), var(--pink)); color:#0b1020; font-size:1.6rem; flex-shrink:0;
-}
-
-/* Contact */
-.contact-card {
-  background: linear-gradient(135deg, rgba(107,232,255,.1), rgba(255,179,223,.08));
-  border:1px solid rgba(122,252,209,.3);
-  border-radius:28px; padding: 40px;
-}
-.contact-link {
-  display:flex; align-items:center; gap:12px; padding: 14px 18px;
-  background: rgba(11,16,32,.6); border:1px solid rgba(201,180,255,.2);
-  border-radius:14px; color:var(--ink); text-decoration:none; transition: all .2s;
-}
-.contact-link:hover { color: var(--mint); border-color: var(--mint); transform: translateY(-2px); }
-.contact-link i { font-size:1.3rem; color: var(--cyan); }
-
-footer.p-foot {
-  text-align:center; padding: 32px 0; color: var(--muted); font-family:'JetBrains Mono', monospace; font-size:.85rem;
-  border-top: 1px dashed rgba(201,180,255,.2); margin-top: 40px;
-}
-
-/* binary background ambient */
-.binary {
-  position:absolute; font-family:'JetBrains Mono',monospace; color: rgba(107,232,255,.08);
-  font-size:.8rem; pointer-events:none; user-select:none; line-height:1.4;
-}
-
-/* ===== Extra cute extras ===== */
-
-/* Sparkles */
-.sparkle { position:absolute; pointer-events:none; color: var(--yellow); animation: twinkle 2.6s ease-in-out infinite; }
-@keyframes twinkle {
-  0%,100% { transform: scale(.6) rotate(0deg); opacity:.3; }
-  50% { transform: scale(1.1) rotate(180deg); opacity:1; }
-}
-
-/* Orbit ring around portrait */
-.orbit {
-  position:absolute; inset:-4%;
-  border: 1px dashed rgba(107,232,255,.35);
-  border-radius: 50%;
-  animation: spin 24s linear infinite;
-  z-index: 1;
-}
-.orbit::before, .orbit::after {
-  content:""; position:absolute; width:14px;height:14px;border-radius:50%;
-  background: var(--pink); box-shadow:0 0 16px var(--pink);
-  top:-7px; left:50%; transform: translateX(-50%);
-}
-.orbit::after { background: var(--mint); box-shadow:0 0 16px var(--mint); top:auto; bottom:-7px; }
-.orbit-2 {
-  position:absolute; inset:8%;
-  border: 1px dotted rgba(255,179,223,.4);
-  border-radius:50%;
-  animation: spin 16s linear infinite reverse;
-  z-index:1;
-}
-.orbit-2::before {
-  content:""; position:absolute; width:10px;height:10px;border-radius:50%;
-  background: var(--cyan); box-shadow:0 0 14px var(--cyan);
-  top:50%; right:-5px; transform: translateY(-50%);
-}
-
-/* More stickers */
-.sticker.s5 { top: 50%; left: -14%; color: var(--cyan); animation: float 4.5s ease-in-out infinite; }
-.sticker.s6 { top: 36%; right: -14%; color: var(--mint); animation: float 6.5s ease-in-out infinite reverse; }
-
-/* Blinking cursor */
-.cursor-blink { display:inline-block; width: 4px; background: var(--mint); animation: blink 1s steps(2) infinite; margin-left: 4px; height: .9em; vertical-align: text-bottom; }
-@keyframes blink { 50% { opacity: 0; } }
-
-/* Status card */
-.status-card {
-  display:inline-flex; align-items:center; gap:10px;
-  background: rgba(11,16,32,.7); border:1px solid rgba(122,252,209,.3);
-  padding: 8px 14px; border-radius: 999px;
-  font-family:'JetBrains Mono', monospace; font-size:.82rem;
-  margin-top: 18px;
-}
-.status-dot { width:8px;height:8px;border-radius:50%; background: var(--mint); box-shadow:0 0 10px var(--mint); animation: pulse 1.6s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity:.4; transform: scale(.8);} }
-
-/* Marquee */
-.marquee {
-  overflow:hidden; padding: 18px 0; margin-top: 40px;
-  border-top: 1px dashed rgba(201,180,255,.18);
-  border-bottom: 1px dashed rgba(201,180,255,.18);
-  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
-}
-.marquee-track { display:flex; gap: 48px; white-space:nowrap; animation: marquee 28s linear infinite; }
-.marquee span { font-family:'JetBrains Mono', monospace; font-size: 1.6rem; color: var(--muted); display:inline-flex; align-items:center; gap:14px; }
-.marquee span i { color: var(--mint); }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
-
-.send-btn {
-  background: linear-gradient(135deg, var(--pink), var(--lilac), var(--cyan));
-  background-size: 200% 200%;
-  color: #0b1020; font-weight: 700; border:none;
-  padding: 14px 28px; border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(255,179,223,.35);
-  animation: shimmer 4s ease infinite;
-  display:inline-flex; align-items:center; gap:10px;
-}
-@keyframes shimmer { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
-.send-btn:hover { transform: translateY(-2px); }
-
-/* Scroll reveal */
-.reveal { opacity:0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
-.reveal.in { opacity:1; transform: translateY(0); }
-
-/* Floating heart confetti */
-.confetti { position: fixed; bottom: 20px; right: 20px; z-index: 99; pointer-events:none; }
-.heart-pop { position:absolute; font-size: 1.4rem; animation: heartUp 1.2s ease-out forwards; }
-@keyframes heartUp { to { transform: translateY(-120px) scale(1.4); opacity: 0; } }
-
-/* Toast */
-.cute-toast {
-  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
-  background: linear-gradient(135deg, var(--mint), var(--cyan));
-  color: #0b1020; padding: 14px 24px; border-radius: 999px;
-  font-weight: 600; box-shadow: 0 20px 40px rgba(0,0,0,.4);
-  z-index: 100; display:flex; align-items:center; gap:10px;
-  animation: toastIn .4s ease-out;
-}
-@keyframes toastIn { from { transform: translate(-50%, 30px); opacity:0; } }
-
-
-/* ===== Orbiting hero stickers ===== */
-.hero-art-v2 {
-  position: relative;
-  width: min(520px, 92vw);
-  aspect-ratio: 1/1;
-  margin: 0 auto;
-  display: grid;
-  place-items: center;
-}
-.hero-art-v2 .glow-blob {
-  position: absolute; inset: 12%;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--cyan), var(--lilac), var(--pink), var(--mint), var(--yellow), var(--cyan));
-  filter: blur(50px); opacity: .55;
-  animation: spin 20s linear infinite;
-  z-index: 0;
-}
-.hero-art-v2 .ring {
-  position: absolute; inset: 6%;
-  border: 1px dashed rgba(122,252,209,.3);
-  border-radius: 50%;
-  z-index: 1;
-}
-.hero-art-v2 .ring.inner {
-  inset: 18%;
-  border: 1px dotted rgba(255,179,223,.35);
-}
-
-/* Portrait at center */
-.hero-art-v2 .portrait-wrap {
-  position: relative; z-index: 3;
-  width: 95%; aspect-ratio: 1/1;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 60%, rgba(122,252,209,.25), transparent 70%),
-    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
-  border: 2px solid rgba(122,252,209,.35);
-  box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 0 40px rgba(107,232,255,.15);
-  display: grid; place-items: end center;
-  overflow: visible;
-}
-.hero-art-v2 .portrait-wrap::before {
-  content: ""; position: absolute; inset: -10px;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent, var(--mint), transparent 40%, var(--pink), transparent 70%, var(--cyan), transparent);
-  filter: blur(8px); opacity: .6;
-  animation: spin 8s linear infinite;
-  z-index: -1;
-}
-.hero-art-v2 .portrait-wrap img {
-  width: 120%; max-height: 125%; object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 20px 30px rgba(0,0,0,.5));
-  margin-top: -8%;
-}
-.hero-art-v2 .portrait-fallback {
-  width: 100%; height: 100%;
-  display: grid; place-items: center;
-  color: var(--muted); font-family:'JetBrains Mono', monospace; font-size: .8rem;
-  text-align: center; padding: 30px;
-}
-
-/* Orbiting stickers: each rotates around the center, then counter-rotates to stay upright */
-.orbit-stage {
-  position: absolute; inset: 0;
-  z-index: 4;
-  pointer-events: none;
-}
-.orbit-item {
-  position: absolute; inset: 0;
-  animation: orbit-rotate 22s linear infinite;
-  transform-origin: 50% 50%;
-}
-.orbit-item > .chip {
-  position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%, -50%) translateX(var(--r, 220px));
-  animation: orbit-counter 22s linear infinite;
-}
-.orbit-item.spd-2 { animation-duration: 28s; }
-.orbit-item.spd-2 > .chip { animation-duration: 28s; }
-.orbit-item.spd-3 { animation-duration: 34s; animation-direction: reverse; }
-.orbit-item.spd-3 > .chip { animation-duration: 34s; animation-direction: reverse; }
-.orbit-item.spd-4 { animation-duration: 26s; }
-.orbit-item.spd-4 > .chip { animation-duration: 26s; }
-
-.project-btn{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-
-    padding:12px 24px;
-
-    background:linear-gradient(
-        135deg,
-        #64fff5,
-        #7f7cff
-    );
-
-    color:#04111f;
-    font-weight:600;
-    text-decoration:none;
-
-    border-radius:14px;
-
-    transition:all .35s ease;
-
-    box-shadow:
-    0 0 15px rgba(100,255,245,.3);
-
-    position:relative;
-    overflow:hidden;
-}
-
-.project-btn::before{
-    content:'';
-
-    position:absolute;
-    top:0;
-    left:-100%;
-
-    width:100%;
-    height:100%;
-
-    background:
-    linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,.4),
-        transparent
-    );
-
-    transition:.6s;
-}
-
-.project-btn:hover::before{
-    left:100%;
-}
-
-.project-btn:hover{
-    transform:translateY(-5px);
-
-    box-shadow:
-    0 0 25px rgba(100,255,245,.6);
-}
-
-@keyframes orbit-rotate {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-@keyframes orbit-counter {
-  from { transform: translate(-50%, -50%) translateX(var(--r, 220px)) rotate(0deg); }
-  to   { transform: translate(-50%, -50%) translateX(var(--r, 220px)) rotate(-360deg); }
-}
-
-.chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(18,26,54,.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(201,180,255,.3);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: .78rem;
-  white-space: nowrap;
-  pointer-events: auto;
-  box-shadow: 0 10px 30px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.04) inset;
-  transition: transform .2s ease;
-}
-.chip:hover { transform: translate(-50%, -50%) translateX(var(--r, 220px)) scale(1.08) !important; }
-.chip i { font-size: 1rem; }
-.chip.c-mint { color: var(--mint); border-color: rgba(122,252,209,.4); }
-.chip.c-cyan { color: var(--cyan); border-color: rgba(107,232,255,.4); }
-.chip.c-pink { color: var(--pink); border-color: rgba(255,179,223,.4); }
-.chip.c-lilac { color: var(--lilac); border-color: rgba(201,180,255,.4); }
-.chip.c-yellow { color: var(--yellow); border-color: rgba(255,226,122,.4); }
-
-/* Responsive radius */
-@media (max-width: 600px) {
-  .orbit-item > .chip { --r: 150px !important; font-size: .68rem; padding: 6px 10px; }
-}
-
-/* ===== Playful teal-blueprint theme (matches reference image) ===== */
-:root{
-  --bg:#11566b; --bg-2:#0e4a5e; --ink:#ffffff; --muted:#bfe7ee;
-  --mint:#58dd9b; --mint-d:#2a9862; --cyan:#7fe3ff; --lilac:#b79cff; --pink:#f08ad8;
-  --magenta:#d65ce0; --orange:#ffa24a; --purple:#8b5cf6; --blue:#5b7bff; --yellow:#ffd24d;
-  --grid-line:rgba(255,255,255,.07);
-}
-body{
-  background:
-    radial-gradient(900px 480px at 50% -8%, rgba(88,221,155,.22), transparent 62%),
-    linear-gradient(180deg,#1b6f86 0%,#11566b 45%,#0d4558 100%);
-  font-family:'Space Mono',monospace;
-}
-body::before{ background-size:40px 40px; mask-image:none; -webkit-mask-image:none; }
-.portfolio h1,.portfolio h2,.portfolio h3,.portfolio h4,.portfolio h5,.portfolio h6{ font-family:'Titan One','Fredoka',sans-serif; font-weight:400; letter-spacing:.5px; }
-.portfolio h3{ font-size:2rem; } .portfolio h4{ font-size:1.5rem; } .portfolio h5{ font-size:1.2rem; } .portfolio h6{ font-size:1.05rem; }
-.portfolio p{ font-size:.92rem; line-height:1.75; }
-
-/* chunky 3D lettering */
-.portfolio .hero-title{ font-size:clamp(1.9rem,4.2vw,3.2rem); line-height:1.25; text-shadow:0 3px 0 rgba(0,0,0,.22); }
-.hero-title .grad{
-  display:inline-block; font-size:1.35em; line-height:1.05;
-  background:none; -webkit-text-fill-color:currentColor; color:var(--mint);
-  text-shadow:0 1px 0 #2fae70,0 2px 0 #2fae70,0 3px 0 var(--mint-d),0 4px 0 var(--mint-d),0 5px 0 #217a50,0 6px 0 #217a50,0 12px 16px rgba(0,0,0,.35);
-}
-.hero-title .grad:nth-of-type(2){
-  color:#f6a0e4;
-  text-shadow:0 1px 0 #d870c4,0 2px 0 #d870c4,0 3px 0 #b653a4,0 4px 0 #b653a4,0 5px 0 #98408a,0 6px 0 #98408a,0 12px 16px rgba(0,0,0,.35);
-}
-.portfolio .section-title{ font-size:clamp(2rem,4.4vw,3.2rem); text-shadow:0 3px 0 rgba(0,0,0,.22); }
-.section-title .accent{ color:var(--mint); text-shadow:0 1px 0 #2fae70,0 2px 0 #2fae70,0 3px 0 var(--mint-d),0 4px 0 var(--mint-d),0 5px 0 #217a50,0 10px 14px rgba(0,0,0,.3); }
-
-/* Figma-style selection box */
-.select-box{ position:relative; }
-.select-box::before,
-.hero-art-v2 .portrait-wrap.select-box::before{
-  content:""; position:absolute; inset:-6px; z-index:6; pointer-events:none;
-  border:2px solid var(--hc,var(--magenta)); border-radius:2px; filter:none; opacity:1; animation:none;
-  background:
-    linear-gradient(var(--hc,var(--magenta)),var(--hc,var(--magenta))) 0 0/10px 10px no-repeat,
-    linear-gradient(var(--hc,var(--magenta)),var(--hc,var(--magenta))) 100% 0/10px 10px no-repeat,
-    linear-gradient(var(--hc,var(--magenta)),var(--hc,var(--magenta))) 0 100%/10px 10px no-repeat,
-    linear-gradient(var(--hc,var(--magenta)),var(--hc,var(--magenta))) 100% 100%/10px 10px no-repeat;
-}
-.hero-title .select-box::after{
-  content:""; position:absolute; left:-18px; bottom:-14px; width:18px; height:18px; background:var(--orange);
-  clip-path:polygon(0 0,100% 55%,55% 62%,40% 100%); transform:rotate(-12deg);
-}
-.hero-art-v2 .portrait-wrap.select-box{ --hc:var(--blue); }
-
-/* nav */
-.nav-pill{ background:#fff; border:3px solid var(--magenta); box-shadow:0 6px 0 rgba(0,0,0,.18); }
-.nav-pill .brand{ font-family:'Titan One'; color:var(--magenta); font-weight:400; }
-.nav-pill a{ color:#2b2250; font-family:'Orbitron'; font-weight:600; font-size:.72rem; }
-.nav-pill a:hover{ background:#f3e3ff; color:var(--purple); }
-.nav-pill a.mono{ color:#fff !important; background:linear-gradient(135deg,var(--orange),var(--pink)); padding:6px 14px; }
-
-/* gradient pill labels */
-.section-eyebrow, .tag-chip{
-  display:inline-block; font-family:'Orbitron'; font-weight:800; font-size:.8rem; letter-spacing:1px; text-transform:none;
-  color:#fff; border:3px solid #fff; border-radius:999px; padding:6px 18px;
-  background:linear-gradient(135deg,var(--orange),var(--pink)); transform:rotate(-3deg); box-shadow:0 5px 0 rgba(0,0,0,.18);
-}
-.tag-chip{ background:linear-gradient(135deg,var(--blue),var(--purple)); transform:rotate(2deg); }
-
-/* buttons */
-.btn-cute,.project-btn,.send-btn{
-  font-family:'Orbitron'; font-weight:800; font-size:.8rem; color:#fff; border:3px solid #fff; border-radius:999px;
-  background:linear-gradient(135deg,var(--orange),var(--pink)); box-shadow:0 6px 0 rgba(0,0,0,.2);
-}
-.btn-cute:hover,.project-btn:hover{ color:#fff; box-shadow:0 9px 0 rgba(0,0,0,.2); transform:translateY(-3px); }
-.project-btn{ background:linear-gradient(135deg,var(--blue),var(--purple)); padding:10px 22px; }
-.btn-ghost{ font-family:'Orbitron'; font-weight:600; font-size:.8rem; color:#fff; border:3px solid #fff; border-radius:999px; }
-.btn-ghost:hover{ background:rgba(255,255,255,.15); color:#fff; }
-
-/* white cards with magenta border + dashed inner outline */
-.card-cute,.contact-card{
-  --muted:#6a5a9a; background:#fff; color:#2b2250; border:3px solid var(--magenta); border-radius:30px;
-  box-shadow:0 8px 0 rgba(0,0,0,.18);
-}
-.card-cute:not(.project-card){ outline:2px dashed var(--purple); outline-offset:-12px; }
-.card-cute:hover{ border-color:var(--orange); }
-.card-cute .corner-dot{ background:var(--orange); box-shadow:none; }
-.contact-card{ padding:40px; outline:2px dashed var(--purple); outline-offset:-14px; }
-.contact-card h4{ color:#2b2250; }
-.card-cute .mono, .card-cute [style*="--cyan"]{ color:var(--purple) !important; }
-.tool-pill{ background:#f3e8ff; border:2px solid var(--purple); color:#2b2250; font-family:'Space Mono'; font-weight:700; font-size:.8rem; }
-.tool-pill i{ color:var(--magenta); }
-.tech-tag{ color:var(--purple); border:2px solid var(--purple); font-family:'Space Mono'; font-weight:700; }
-.project-card .img-wrap{ border:2px solid var(--purple); background:#f3e8ff; }
-.cert-icon{ background:linear-gradient(135deg,var(--orange),var(--pink)); color:#fff; border:3px solid #fff; box-shadow:0 4px 0 rgba(0,0,0,.18); }
-.contact-link{ background:#f6eeff; border:2px solid var(--purple); color:#2b2250; }
-.contact-link:hover{ color:var(--magenta); border-color:var(--magenta); }
-.contact-link i{ color:var(--magenta); }
-.status-card{ background:rgba(255,255,255,.14); border:2px dashed rgba(255,255,255,.6); color:#fff; font-family:'Space Mono'; }
-.contact-card .status-card{ background:#f6eeff; border-color:var(--purple); color:#2b2250; }
-.status-dot{ background:var(--mint); box-shadow:none; }
-
-/* about */
-.code-card{ background:#0d3a4c; border:3px solid var(--magenta); border-radius:22px; box-shadow:0 8px 0 rgba(0,0,0,.18); }
-.code-card .tb{ background:#0a2e3d; }
-.info-tile{ background:rgba(255,255,255,.1); border:2px dashed rgba(255,255,255,.55); }
-.info-tile i{ color:var(--yellow); }
-
-/* hero art: tilted polaroid + stickers */
-.hero-art-v2 .glow-blob,.hero-art-v2 .ring{ display:none; }
-.hero-art-v2 .portrait-wrap{
-  border-radius:30px; border:6px solid #fff; transform:rotate(3deg);
-  background:linear-gradient(160deg,#ff8ad4,#8b5cf6 60%,#5b7bff);
-  box-shadow:0 14px 0 rgba(0,0,0,.2);
-}
-.chip{ font-family:'Orbitron'; font-weight:800; font-size:.68rem; color:#fff; border:3px solid #fff; background:linear-gradient(135deg,var(--orange),var(--pink)); box-shadow:0 5px 0 rgba(0,0,0,.2); backdrop-filter:none; -webkit-backdrop-filter:none; }
-.chip.c-pink,.chip.c-lilac,.chip.c-cyan{ color:#fff; border-color:#fff; background:linear-gradient(135deg,var(--blue),var(--purple)); }
-.chip.c-mint,.chip.c-yellow{ color:#0d3a4c; border-color:#fff; background:linear-gradient(135deg,#7bf0b4,var(--mint)); }
-.fish{ position:absolute; left:-2%; bottom:6%; z-index:5; font-size:3.6rem; transform:rotate(-14deg); filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 8px 6px rgba(0,0,0,.3)); }
-.sticky{ position:absolute; top:-3%; right:-2%; z-index:5; width:96px; padding:16px 10px 12px; transform:rotate(8deg); background:linear-gradient(135deg,#ffe27a,#ffc83d); color:#6b4a00; font-family:'Space Mono'; font-weight:700; font-size:.78rem; box-shadow:0 8px 14px rgba(0,0,0,.25); }
-.sticky::before{ content:""; position:absolute; top:-8px; left:50%; width:44px; height:16px; transform:translateX(-50%) rotate(-4deg); background:rgba(255,255,255,.55); }
-.burst{ position:absolute; bottom:2%; right:-1%; z-index:5; width:92px; aspect-ratio:1; display:grid; place-items:center; color:#fff; font-family:'Titan One'; font-size:1.05rem; background:linear-gradient(135deg,var(--purple),var(--pink)); clip-path:polygon(100.0% 50.0%,90.2% 58.0%,96.2% 69.1%,84.1% 72.8%,85.4% 85.4%,72.8% 84.1%,69.1% 96.2%,58.0% 90.2%,50.0% 100.0%,42.0% 90.2%,30.9% 96.2%,27.2% 84.1%,14.6% 85.4%,15.9% 72.8%,3.8% 69.1%,9.8% 58.0%,0.0% 50.0%,9.8% 42.0%,3.8% 30.9%,15.9% 27.2%,14.6% 14.6%,27.2% 15.9%,30.9% 3.8%,42.0% 9.8%,50.0% 0.0%,58.0% 9.8%,69.1% 3.8%,72.8% 15.9%,85.4% 14.6%,84.1% 27.2%,96.2% 30.9%,90.2% 42.0%); transform:rotate(10deg); }
-
-.marquee{ border-color:rgba(255,255,255,.35); }
-.marquee span{ color:#fff; font-family:'Titan One'; font-size:1.4rem; }
-.marquee span i{ color:var(--yellow); }
-.binary{ color:rgba(255,255,255,.12); }
-.sparkle{ color:var(--yellow); }
-footer.p-foot{ color:var(--muted); border-top:2px dashed rgba(255,255,255,.35); font-family:'Space Mono'; }
-
-@media (max-width:600px){ .fish{ font-size:2.6rem; } .sticky{ width:78px; font-size:.68rem; } .burst{ width:70px; font-size:.85rem; } }
-@media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } }
-
-/* ===== Dark mode: IT / terminal vibes ===== */
-:root{ --bg:#0a0f1c; --bg-2:#101a30; --muted:#9db0d4; --grid-line:rgba(127,227,255,.07); --term:#58dd9b; }
-body{
-  background:
-    radial-gradient(900px 480px at 50% -10%, rgba(88,221,155,.14), transparent 62%),
-    radial-gradient(700px 420px at 100% 30%, rgba(139,92,246,.16), transparent 60%),
-    linear-gradient(180deg,#0a0f1c 0%,#0b1226 50%,#060a14 100%);
-}
-body::after{ content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px); }
-.nav-pill{ background:rgba(10,15,28,.88); border:2px solid var(--magenta); box-shadow:0 0 22px rgba(214,92,224,.3),0 6px 0 rgba(0,0,0,.5); }
-.nav-pill a{ color:#dbe8ff; }
-.nav-pill a:hover{ background:rgba(127,227,255,.12); color:var(--cyan); }
-.nav-pill .brand{ color:var(--term); text-shadow:0 0 12px rgba(88,221,155,.6); }
-.card-cute,.contact-card{
-  --muted:#9db0d4; background:#101a30; color:#e6f0ff; border:2px solid var(--magenta);
-  box-shadow:0 0 26px rgba(214,92,224,.22),0 8px 0 rgba(0,0,0,.5);
-}
-.card-cute:not(.project-card),.contact-card{ outline:2px dashed rgba(127,227,255,.55); }
-.card-cute:hover{ border-color:var(--term); }
-.card-cute .mono,.card-cute [style*="--cyan"]{ color:var(--cyan) !important; }
-.contact-card h4{ color:#fff; }
-.tool-pill{ background:rgba(127,227,255,.08); border:2px solid rgba(127,227,255,.55); color:#d6e8ff; }
-.tool-pill i{ color:var(--term); }
-.tech-tag{ color:var(--cyan); border-color:rgba(127,227,255,.6); }
-.project-card .img-wrap{ background:#0a1224; border:2px solid rgba(127,227,255,.5); }
-.contact-link{ background:#0a1224; border:2px solid rgba(127,227,255,.45); color:#e6f0ff; }
-.contact-link:hover{ color:var(--term); border-color:var(--term); }
-.contact-link i{ color:var(--cyan); }
-.contact-card .status-card{ background:#0a1224; border-color:rgba(127,227,255,.5); color:#e6f0ff; }
-.status-dot{ box-shadow:0 0 10px var(--term); }
-.code-card{ background:#060b16; border:2px solid var(--cyan); box-shadow:0 0 26px rgba(127,227,255,.22),0 8px 0 rgba(0,0,0,.5); }
-.code-card .tb{ background:#0a1224; }
-.info-tile{ background:rgba(127,227,255,.06); border:2px dashed rgba(127,227,255,.45); }
-.info-tile i{ color:var(--term); }
-.hero-art-v2 .portrait-wrap{ box-shadow:0 0 40px rgba(139,92,246,.45),0 14px 0 rgba(0,0,0,.45); }
-.chip.c-mint,.chip.c-yellow{ color:#06210f; }
-.hero-title .grad{ text-shadow:0 1px 0 #2fae70,0 2px 0 #2fae70,0 3px 0 var(--mint-d),0 4px 0 var(--mint-d),0 5px 0 #217a50,0 6px 0 #217a50,0 0 28px rgba(88,221,155,.45); }
-.marquee{ border-color:rgba(127,227,255,.35); }
-.marquee span i{ color:var(--term); }
-.binary{ color:rgba(88,221,155,.16); }
-footer.p-foot{ border-top-color:rgba(127,227,255,.3); }
-
-/* ===== Dark IT mode: moving stickers (no orbit around the photo) ===== */
-.hero-art-v2 .portrait-wrap::before{ animation:none; }
-.stk,.drift{ position:absolute; line-height:1; filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 0 14px rgba(127,227,255,.45)); }
-.stk{ z-index:5; font-size:3.4rem; }
-.st-scissors{ top:-2%; right:2%; animation:snip 1.8s ease-in-out infinite; }
-.st-phones{ bottom:2%; left:-3%; animation:bob 4.5s ease-in-out infinite; }
-.st-pen{ bottom:6%; right:-2%; animation:sway 5s ease-in-out infinite; }
-.st-clip{ top:4%; left:-2%; animation:sway 6s ease-in-out infinite reverse; }
-.drift{ position:fixed; z-index:0; font-size:3rem; opacity:.7; pointer-events:none; }
-.d1{ left:3%; bottom:8%; animation:drift 14s ease-in-out infinite; }
-.d2{ right:2%; top:42%; animation:drift 11s ease-in-out infinite reverse; }
-.d3{ left:4%; top:46%; animation:drift 16s ease-in-out infinite; }
-@keyframes snip{ 0%,100%{ transform:rotate(-14deg) } 40%{ transform:rotate(10deg) } 55%{ transform:rotate(-4deg) } }
-@keyframes bob{ 0%,100%{ transform:translateY(0) rotate(-8deg) } 50%{ transform:translateY(-14px) rotate(6deg) } }
-@keyframes sway{ 0%,100%{ transform:rotate(-10deg) translateX(0) } 50%{ transform:rotate(12deg) translateX(8px) } }
-@keyframes drift{ 0%,100%{ transform:translate(0,0) rotate(-6deg) } 50%{ transform:translate(26px,-34px) rotate(10deg) } }
-@media (max-width:900px){ .drift{ display:none; } .stk{ font-size:2.6rem; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cherry+Bomb+One&family=Quicksand:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="portfolio">
-<div class="drift d1" aria-hidden="true">&#127911;</div><div class="drift d2" aria-hidden="true">&#9986;&#65039;</div><div class="drift d3" aria-hidden="true">&#128206;</div>
 
-<!-- NAV -->
-<nav class="nav-pill container">
-  <span class="brand">&lt;/Rochelle&gt;</span>
-  <div class="d-none d-md-flex align-items-center gap-1">
-    <a href="#home">home</a>
-    <a href="#about">about</a>
-    <a href="#toolkit">toolkit</a>
-    <a href="#projects">projects</a>
-    <a href="#certs">awards</a>
-    <a href="#contact">contact</a>
-  </div>
-  <a href="#contact" class="mono" style="color: var(--mint);">
-    <i class="bi bi-stars"></i> hire me
-  </a>
-</nav>
-
-<!-- HERO -->
-<section id="home" class="container">
-  <span class="binary" style="top: 120px; left: 20px;">
-    01001000 01101001<br>01001001 01010100<br>0110 1010
-  </span>
-  <span class="binary" style="bottom: 40px; right: 30px;">
-    function dream(){<br>&nbsp;&nbsp;return code + &#9749;;<br>}
-  </span>
-  <div class="hero-grid">
-    <div>
-      <span class="tag-chip"><i class="bi bi-cpu-fill"></i> BSIT Student &middot; Future Dev</span>
-      <h2 class="hero-title mt-3">
-        Hi, I'm <span class="grad select-box">Rochelle</span> <br>
-        I build  complex and entertaining projects <br> with <span class="grad">clean code</span>
-        <span class="cursor-blink"></span>
-      </h2>
-      <p class="hero-sub mt-4">
-        An Information Technology student who loves turning ideas into playful, functional little digital worlds &mdash;
-        one line of Java, one pastel pixel at a time.
-      </p>
-      <div class="status-card">
-        <span class="status-dot"></span>
-        <span>status: currently_coding() // open to collabs &#10024;</span>
-      </div>
-      <div class="d-flex flex-wrap gap-3 mt-4">
-        <a href="#projects" class="btn-cute"><i class="bi bi-rocket-takeoff-fill"></i> See my projects</a>
-        <a href="#contact" class="btn-ghost"><i class="bi bi-envelope-heart"></i> Say hi</a>
-      </div>
-      <div class="d-flex gap-4 mt-4 mono flex-wrap" style="color: var(--muted); font-size: .9rem;">
-        <span><span style="color: var(--mint)">5+</span> repos</span>
-        <span><span style="color: var(--cyan)">1+</span> yrs in IT</span>
-        <span><span style="color: var(--pink)">&infin;</span> cups of coffee with a mix of chia seeds</span>
-      </div>
+<!-- Loading screen: plays once per browser session -->
+<div id="loader" role="status" aria-label="Opening portfolio">
+  <div class="folder">
+    <div class="folder-tab" aria-hidden="true">portfolio</div>
+    <div class="folder-page">
+      <p class="welcome">Welcome</p>
+      <p class="welcome-sub">to Rochelle's portfolio &#9829;</p>
+      <span class="w-st w1" aria-hidden="true">&#10022;</span><span class="w-st w2" aria-hidden="true">&#9829;</span><span class="w-st w3" aria-hidden="true">&#9733;</span>
     </div>
-
-    <div class="hero-art-v2">
-      <div class="glow-blob"></div>
-      <div class="ring"></div>
-      <div class="ring inner"></div>
-
-      <i class="bi bi-stars sparkle" style="top: 6%; right: 10%; font-size: 1.3rem;"></i>
-      <i class="bi bi-stars sparkle" style="bottom: 12%; left: 6%; font-size: .95rem; animation-delay: 0.6s;"></i>
-      <i class="bi bi-asterisk sparkle" style="top: 55%; right: 2%; color: var(--pink); animation-delay: 1.2s;"></i>
-
-      <span class="stk st-scissors" aria-hidden="true">&#9986;&#65039;</span>
-      <span class="stk st-phones" aria-hidden="true">&#127911;</span>
-      <span class="stk st-pen" aria-hidden="true">&#128394;&#65039;</span>
-      <span class="stk st-clip" aria-hidden="true">&#128206;</span>
-      <div class="portrait-wrap select-box">
-        <img src="me.png" alt="Rochelle Abella" onerror="this.style.display='none'; this.parentElement.classList.add('no-img');">
-      </div>
-
-      
+    <div class="folder-cover">
+      <span class="fc-label">Rochelle Abella</span>
+      <span class="fc-title">Portfolio</span>
+      <span class="fc-year">BS Information Technology</span>
+      <span class="fc-clasp" aria-hidden="true">&#9829;</span>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <div class="loader-msg">applying lip gloss...</div>
     </div>
   </div>
-
-  <!-- Tech marquee -->
-  <div class="marquee mt-5">
-    <div class="marquee-track">
-      <div class="d-flex gap-5">
-        <span><i class="bi bi-filetype-java"></i> Java</span>
-        <span><i class="bi bi-filetype-html"></i> HTML</span>
-        <span><i class="bi bi-filetype-css"></i> CSS</span>
-        <span><i class="bi bi-bootstrap-fill"></i> Bootstrap</span>
-        <span><i class="bi bi-database-fill"></i> MySQL</span>
-        <span><i class="bi bi-git"></i> Git</span>
-        <span><i class="bi bi-palette-fill"></i> Figma</span>
-      </div>
-      <div class="d-flex gap-5">
-        <span><i class="bi bi-filetype-java"></i> Java</span>
-        <span><i class="bi bi-filetype-html"></i> HTML</span>
-        <span><i class="bi bi-filetype-css"></i> CSS</span>
-        <span><i class="bi bi-bootstrap-fill"></i> Bootstrap</span>
-        <span><i class="bi bi-database-fill"></i> MySQL</span>
-        <span><i class="bi bi-git"></i> Git</span>
-        <span><i class="bi bi-palette-fill"></i> Figma</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" class="container">
-  <div class="text-center mb-5">
-    <div class="section-eyebrow">// about_me.exe</div>
-    <h2 class="section-title">A little <span class="accent">about</span> me &#127800;</h2>
-  </div>
-  <div class="row g-4 align-items-center">
-    <div class="col-lg-5">
-      <div class="code-card">
-        <div class="tb"><span></span><span></span><span></span></div>
-        <pre><span class="k">const</span> <span class="v">me</span> = {
-  <span class="s">name</span>: <span class="s">"Rochelle Abella"</span>,
-  <span class="s">role</span>: <span class="s">"BSIT Student"</span>,
-  <span class="s">loves</span>: [<span class="s">"Java"</span>, <span class="s">"UI"</span>, <span class="s">"cats"</span><span class="s">"pinterest"</span>],
-  <span class="s">stack</span>: <span class="s">"learning daily"</span>,
-  <span class="s">mood</span>: <span class="s">"caffeinated &#129371;"</span>,
-};
-<span class="c">// always building, always learning</span></pre>
-      </div>
-    </div>
-    <div class="col-lg-7">
-      <h3 class="mb-3">Hello world! &#128075;</h3>
-      <p style="color: var(--muted); line-height: 1.8;">
-        I'm an Information Technology student who's genuinely curious about how things work behind the screen.
-        I enjoy building small systems that solve real, tiny problems &mdash; and making sure they look pretty while
-        doing it. My happy place is somewhere between a code editor, a canva editor, and a warm cup of coffee. I also enjoy
-        editing photos and videos using editing tools.
-      </p>
-      <div class="row g-3 mt-3">
-        <div class="col-sm-6"><div class="info-tile"><div class="lbl"><i class="bi bi-person-badge"></i> Name</div><div class="val">Rochelle Abella</div></div></div>
-        <div class="col-sm-6"><div class="info-tile"><div class="lbl"><i class="bi bi-mortarboard-fill"></i> Course</div><div class="val">BS Information Technology</div></div></div>
-        <div class="col-sm-6"><div class="info-tile"><div class="lbl"><i class="bi bi-geo-alt-fill"></i> Based in</div><div class="val">Philippines</div></div></div>
-        <div class="col-sm-6"><div class="info-tile"><div class="lbl"><i class="bi bi-github"></i> GitHub</div><div class="val">@MsAbella-27</div></div></div>
-      </div>
-
-      <h4 class="mt-5 mb-3"><i class="bi bi-book-half me-2" style="color: var(--mint)"></i>Educational Background</h4>
-      <div class="card-cute mb-2">
-        <span class="corner-dot"></span>
-        <div class="d-flex justify-content-between flex-wrap">
-          <strong>BS Information Technology</strong>
-          <span class="mono" style="color: var(--cyan)">2025 &mdash; Present</span>
-        </div>
-        <div style="color: var(--muted)">Davao del Norte State College</div>
-      </div>
-      <div class="card-cute">
-        <div class="d-flex justify-content-between flex-wrap">
-          <strong>Maryknoll College of Panabo, Inc. &mdash;ABM Strand</strong>
-          <span class="mono" style="color: var(--cyan)">2023 &mdash; 2025</span>
-        </div>
-        <div style="color: var(--muted)">Graduated with honors</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TOOLKIT -->
-<section id="toolkit" class="container">
-  <div class="text-center m-5">
-    <div class="section-eyebrow">// my_toolkit</div>
-    <h2 class="section-title">Toolkit & <span class="accent">Skills</span> &#128736;&#65039;</h2>
-    <p style="color: var(--muted)">The little tech-stack I bring to every project.</p>
-  </div>
-  <div class="row g-4">
-    <div class="col-md-4">
-      <div class="card-cute h-100">
-        <h5><i class="bi bi-braces-asterisk me-2" style="color: var(--mint)"></i>Languages</h5>
-        <div class="mt-3">
-          <span class="tool-pill"><i class="bi bi-braces"></i>Java</span>
-          <span class="tool-pill"><i class="bi bi-code-slash"></i>HTML</span>
-          <span class="tool-pill"><i class="bi bi-filetype-css"></i>CSS</span>
-          <span class="tool-pill"><i class="bi bi-database"></i>SQL</span>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card-cute h-100">
-        <h5><i class="bi bi-tools me-2" style="color: var(--cyan)"></i>Tools &amp; Frameworks</h5>
-        <div class="mt-3">
-          <span class="tool-pill"><i class="bi bi-bootstrap"></i>Bootstrap</span>
-          <span class="tool-pill"><i class="bi bi-github"></i>GitHub</span>
-          <span class="tool-pill"><i class="bi bi-code-slash"></i>VS Code</span>
-          <span class="tool-pill"><i class="bi bi-braces"></i>NetBeans</span>
-          <span class="tool-pill"><i class="bi bi-diagram-2"></i>Figma</span>
-          <span class="tool-pill"><i class="bi bi-database"></i>MySQL</span>
-        </div>
-      </div>
-    </div>
-
-        <div class="col-md-4">
-      <div class="card-cute h-100">
-        <h5><i class="bi bi-camera-fill me-2" style="color: var(--cyan)"></i>Visual Communication platform</h5>
-        <div class="mt-3">
-          <span class="tool-pill"><i class="bi bi-image-fill"></i>Canva</span>
-          <span class="tool-pill"><i class="bi bi-camera"></i>Capcut</span>
-          <span class="tool-pill"><i class="bi bi-camera-fill"></i>Lucid Chart</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="card-cute h-100">
-        <h5><i class="bi bi-stars me-2" style="color: var(--pink)"></i>Soft Skills</h5>
-        <div class="mt-3">
-          <span class="tool-pill"><i class="bi bi-people"></i>Teamwork</span>
-          <span class="tool-pill"><i class="bi bi-person-standing"></i>Leadership</span>
-          <span class="tool-pill"><i class="bi bi-card-list"></i>Logic</span>
-          <span class="tool-pill"><i class="bi bi-palette"></i>Creativity</span>
-          <span class="tool-pill"><i class="bi bi-person"></i>Adaptability</span>
-          <span class="tool-pill"><i class="bi bi-person-fill"></i>Communication</span>
-          <span class="tool-pill"><i class="bi bi-camera"></i>Editing</span>
-          <span class="tool-pill"><i class="bi bi-camera-reels"></i>Filming</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" class="container">
-  <div class="text-center m-5">
-    <div class="section-eyebrow">// Projects</div>
-    <h2 class="section-title">Things I've <span class="accent">built</span> &#128150;</h2>
-  </div>
-  <div class="row g-4" id="projects-grid">
-    <div class="col-md-4">
-      <div class="card-cute project-card h-100">
-        <div class="img-wrap mb-3">
-          <img src="WelcomeFrame.png" alt="Enrollment Management System" class="project-img">
-        </div>
-        <h5>Enrollment Management System</h5>
-        <p style="color: var(--muted); font-size: .95rem;">A Java-based enrollment system that streamlines student registration, course handling and records management for schools.</p>
-        <div class="project-buttons">
-</div>
-        <div>
-          <span class="tech-tag">Java</span><span class="tech-tag">MySQL</span><span class="tech-tag">Swing</span>
-          <br>
-          <a href="https://github.com/MsAbella-27/Enrollment-Management-System"
-            target="_blank"
-            class="project-btn m-2">
-            View Repository
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card-cute project-card h-100">
-        <div class="img-wrap mb-3">
-          <img src="File.png" alt="Lost &amp; Found System" class="project-img">
-        </div>
-        <h5>Lost &amp; Found System</h5>
-        <p style="color: var(--muted); font-size: .95rem;">Campus lost-and-found tracker that helps students report missing items and reunite them with their owners.</p>
-        <div>
-          <span class="tech-tag">Java</span>
-                 <br>
-          <a href="https://github.com/MsAbella-27/Lost-and-Found-System"
-            target="_blank"
-            class="project-btn m-2">
-            View Repository
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card-cute project-card h-100">
-        <div class="img-wrap mb-3">
-          <img src="Yogu.png" alt="Yogu Website" class="project-img">
-        </div>
-        <h5>Yogu Website</h5>
-        <p style="color: var(--muted); font-size: .95rem;">A frontend website for a yogurt shop &mdash; built with HTML, CSS and Bootstrap.</p>
-        <div>
-          <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">Bootstrap</span>
-                  <br>
-          <a href="https://github.com/MsAbella-27/Yogu-Website"
-            target="_blank"
-            class="project-btn m-2">
-            View Repository
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CERTS -->
-<section id="certs" class="container">
-  <div class="text-center m-5">
-    <div class="section-eyebrow">// achievements.log</div>
-    <h2 class="section-title">Certificates &amp; <span class="accent">awards</span> &#127942;</h2>
-  </div>
-  <div class="row g-4">
-    <div class="col-md-6">
-      <div class="card-cute cert-card h-100">
-        <div class="cert-icon"><i class="bi bi-mortarboard-fill"></i></div>
-        <div>
-          <h6 class="mb-1">Senior High Honor Roll</h6>
-          <p class="mb-0" style="color: var(--muted); font-size: .92rem;">Graduated with academic honors from senior high school.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="container">
-  <div class="text-center m-5">
-    <div class="section-eyebrow">// contact.me()</div>
-    <h2 class="section-title">Let's build something <span class="accent">extraordinary</span> &#10024;</h2>
-    <p style="color: var(--muted)">Slide into my inbox &mdash; I reply fast (probably while sipping a coffee &#129371;).</p>
-  </div>
-  <div class="contact-card">
-    
-      <div class="col-lg-8">
-        <h4 class="mb-3"><i class="bi bi-chat-heart-fill me-2" style="color: var(--pink)"></i>Find me here</h4>
-        <div class="d-flex flex-column gap-3">
-          <a class="contact-link" href="mailto:abella.rochelle@dnsc.edu.ph">
-            <i class="bi bi-envelope-fill"></i>
-            <span>abella.rochelle@dnsc.edu.ph</span>
-          </a>
-          <a class="contact-link" href="https://github.com/MsAbella-27" target="_blank" rel="noreferrer">
-            <i class="bi bi-github"></i>
-            <span>github.com/MsAbella-27</span>
-          </a>
-          <a class="contact-link" href="https://www.facebook.com/rochelle.abella.749663/" target="_blank" rel="noreferrer">
-            <i class="bi bi-facebook"></i>
-            <span>Facebook</span>
-          </a>
-        </div>
-        <div class="status-card mt-4">
-          <span class="status-dot"></span>
-          <span>usually replies within a day &#10024;</span>
-        </div>
-      </div>
-
-  </div>
-  <footer class="p-foot">
-    <span>// built with </span>
-    <i class="bi bi-heart-fill" style="color: var(--pink)"></i>
-    <span> by Rochelle Abella &middot; </span>
-    <span id="year"></span>
-  </footer>
-</section>
-
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-// Scroll reveal
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+<div class="progress" aria-hidden="true"></div>
 
-// Year
-const currentYear = new Date().getFullYear();
-document.querySelectorAll('#year').forEach(el => el.textContent = currentYear);
-</script>
+<header>
+  <div class="wrap nav-wrap">
+    <a class="brand" href="#home">Rochelle<span aria-hidden="true">&#9829;</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span> Menu
+    </button>
+    <nav id="site-nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#story">My story</a>
+      <a href="#projects">Projects</a>
+      <a href="#photos">Photos</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
 
+<button class="theme-btn" type="button" aria-label="Switch color mode">
+  <span class="theme-icon" aria-hidden="true">&#9790;</span>
+  <span class="theme-label">Pink mode</span>
+</button>
 
+<button class="sound" type="button" aria-pressed="false" aria-label="Sound effects">
+  <span class="sound-icon" aria-hidden="true">&#9835;</span>
+  <span class="sound-label">Sound off</span>
+</button>
+
+<!-- ================= HOME ================= -->
+<main class="wrap">
+  <section id="home" class="hero">
+    <span class="sparkle s1" aria-hidden="true">&#10022;</span>
+    <span class="sparkle s2" aria-hidden="true">&#10022;</span>
+    <span class="sparkle s3" aria-hidden="true">&#10022;</span>
+    <span class="sparkle s4" aria-hidden="true">&#10022;</span>
+    <div class="hero-text">
+      <p class="status">status: coding in pink</p>
+      <h1>Hi, I'm Rochelle!</h1>
+      <p class="lead">I'm an IT student who builds <span class="typed" data-words="useful systems|Java desktop apps|PHP websites|pretty interfaces">useful systems</span></p>
+      <div class="actions">
+        <a class="gem" href="#projects">See my projects</a>
+        <a class="gem" href="#about">Play bingo</a>
+      </div>
+    </div>
+    <p class="bigname" aria-hidden="true">ROCHELLE</p>
+    <p class="hello" aria-hidden="true">hi, I'm</p>
+    <div class="photo-col">
+      <figure class="polaroid">
+        <span class="heart a" aria-hidden="true">&#9829;</span>
+        <span class="heart b" aria-hidden="true">&#9829;</span>
+        <span class="burst" aria-hidden="true">BSIT<br>girlie</span>
+        <div class="dressup">
+          <img src="me-noglow.png" width="900" height="900" alt="Rochelle Abella smiling, wearing a black blazer and a college lanyard">
+          <!-- dress-up stickers: left/top are where each one starts -->
+          <span class="acc" data-acc="crown" style="left:50%;top:4%" hidden aria-hidden="true">&#128081;</span>
+          <span class="acc" data-acc="bow" style="left:64%;top:10%" hidden aria-hidden="true">&#127872;</span>
+          <span class="acc bubble" data-acc="slay" style="left:79%;top:12%" hidden aria-hidden="true">slay &#9829;</span>
+          <span class="acc" data-acc="sparkles" style="left:24%;top:30%" hidden aria-hidden="true">&#10024;</span>
+        </div>
+        <figcaption>Rochelle Abella</figcaption>
+      </figure>
+      <div class="dress-bar" role="group" aria-label="Dress up my photo">
+        <span class="dress-label">dress me up:</span>
+        <button type="button" class="dress" data-for="crown" aria-pressed="false" aria-label="Crown">&#128081;</button>
+        <button type="button" class="dress" data-for="bow" aria-pressed="false" aria-label="Bow">&#127872;</button>
+        <button type="button" class="dress" data-for="slay" aria-pressed="false" aria-label="Slay speech bubble">&#128172;</button>
+        <button type="button" class="dress" data-for="sparkles" aria-pressed="false" aria-label="Sparkles">&#10024;</button>
+        <button type="button" class="dress" data-reset aria-label="Take everything off">&#8634;</button>
+      </div>
+      <p class="dress-tip">tip: drag the stickers around!</p>
+    </div>
+
+    <ul class="hero-pills" aria-label="What I work with">
+      <li>&#9749; PHP</li><li>&#9749; Java</li><li>&#10022; HTML &amp; CSS</li><li>&#128451; MySQL</li><li>&#127912; Figma</li><li>&#127800; Canva</li><li>&#128187; Web apps</li>
+    </ul>
+
+    <!-- Y2K desk widgets -->
+    <aside class="widgets" aria-label="Fun extras">
+      <div class="player">
+        <div class="lcd">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <div class="song"><span>now playing: lofi beats to debug to &#9829; coding playlist vol. 2 &#9829;</span></div>
+          <div class="track"><i></i></div>
+        </div>
+        <div class="player-btns">
+          <button type="button" aria-label="Previous song">&#9198;</button>
+          <button type="button" class="play" aria-label="Play" aria-pressed="false">&#9654;</button>
+          <button type="button" aria-label="Next song">&#9197;</button>
+        </div>
+      </div>
+
+      <div class="todo">
+        <p class="todo-title">to do today</p>
+        <label><input type="checkbox" checked> push BAKR update</label>
+        <label><input type="checkbox" checked> coffee + chia seeds</label>
+        <label><input type="checkbox"> fix that one bug</label>
+        <label><input type="checkbox"> sleep (maybe)</label>
+      </div>
+
+      <div class="im">
+        <div class="im-bar">away message</div>
+        <p><b>rochelle_27:</b> brb, turning coffee into code <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+      </div>
+    </aside>
+
+    <!-- floating stickers, purely decorative -->
+    <div class="decor" aria-hidden="true">
+      <span class="cd" data-depth="30"></span>
+      <span class="st st1" data-depth="-20">&#9733;</span>
+      <span class="st st2" data-depth="40">&#10047;</span>
+      <span class="st st3" data-depth="-35">&#9829;</span>
+      <span class="st st4" data-depth="25">&#10022;</span>
+      <span class="st st5" data-depth="-15">&#9733;</span>
+      <span class="ghost">it girl</span>
+    </div>
+  </section>
+</main>
+
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track">
+    <span>On Wednesdays I code in pink</span><span>&#10022; Java</span><span>&#9829; PHP</span><span>&#10022; HTML &amp; CSS</span><span>&#9829; MySQL</span><span>&#10022; Figma</span><span>&#9829; Canva</span>
+    <span>On Wednesdays I code in pink</span><span>&#10022; Java</span><span>&#9829; PHP</span><span>&#10022; HTML &amp; CSS</span><span>&#9829; MySQL</span><span>&#10022; Figma</span><span>&#9829; Canva</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ================= ABOUT: tri-fold brochure ================= -->
+  <section id="about">
+    <h2 class="reveal">Welcome to my world</h2>
+    <p class="sub reveal">Click a square to mark it. Hobby squares open a mini game: win it to stamp the square. Get four in a row for bingo!</p>
+
+    <div class="brochure reveal">
+
+      <!-- Panel 1: cover with photo background and a site building itself -->
+      <div class="panel cover">
+        <div class="slot cover-bg" data-file="photos/me-1.png">
+          <img src="photos/me-1.png" alt="" onerror="this.parentElement.classList.add('missing')">
+        </div>
+        <div class="browser" aria-hidden="true">
+          <div class="browser-bar"><i></i><i></i><i></i><span>rochelle.dev</span></div>
+          <div class="browser-body">
+            <b class="b1"></b><b class="b2"></b><b class="b3"></b><b class="b4"></b><b class="b5"></b>
+            <code class="code">&lt;h1&gt;cute + useful&lt;/h1&gt;</code>
+          </div>
+        </div>
+        <img class="cutout" src="me-noglow.png" width="900" height="900" alt="">
+        <div class="cover-text">
+          <p class="hand">building the web,<br>one pink pixel at a time</p>
+        </div>
+      </div>
+
+      <!-- Panel 2: bingo card -->
+      <div class="panel bingo-panel">
+        <div class="bingo-head">
+          <span>R</span><span>O</span><span>C</span><span>H</span>
+        </div>
+        <div class="bingo" role="group" aria-label="Rochelle bingo card"></div>
+        <div class="bingo-foot">
+          <span class="bingo-count">0 of 16 marked</span>
+          <button class="gem small" type="button" data-bingo-reset>Clear card</button>
+        </div>
+        <div class="bingo-win" aria-live="polite"></div>
+      </div>
+
+      <!-- Panel 3: diary profile and school -->
+      <div class="panel diary">
+        <dl class="paper">
+          <div><dt>Name:</dt> <dd>Rochelle Abella</dd></div>
+          <div><dt>Course:</dt> <dd>BS Information Technology</dd></div>
+          <div><dt>Based in:</dt> <dd>Philippines</dd></div>
+          <div><dt>Loves:</dt> <dd>Cats, Pinterest and Canva</dd></div>
+          <div><dt>Fuel:</dt> <dd>Coffee with chia seeds</dd></div>
+          <div><dt>Hobbies:</dt> <dd>Sudoku, Rubik's cubes, photography, chess and puzzles</dd></div>
+        </dl>
+        <div class="note">
+          <h3>College</h3>
+          <p>Davao del Norte State College<br>2025 to present</p>
+          <h3>Senior high</h3>
+          <p>Maryknoll College of Panabo, Inc.<br>ABM, graduated with honors</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section id="story">
+    <h2 class="reveal">How I got here</h2>
+    <ol class="timeline">
+      <li class="t-item reveal">
+        <span class="t-dot" aria-hidden="true">&#9829;</span>
+        <div class="t-card">
+          <div class="t-pic"><img src="photos/story-1.png" alt="" loading="lazy" onerror="this.remove()"><span>photo 1<br>photos/story-1.png</span></div>
+          <p class="t-date">2023</p>
+          <h3>Senior high, ABM strand</h3>
+          <p>Started senior high at Maryknoll College of Panabo, Inc.</p>
+        </div>
+      </li>
+      <li class="t-item reveal">
+        <span class="t-dot" aria-hidden="true">&#9733;</span>
+        <div class="t-card">
+          <div class="t-pic"><img src="photos/story-2.png" alt="" loading="lazy" onerror="this.remove()"><span>photo 2<br>photos/story-2.png</span></div>
+          <p class="t-date">2025</p>
+          <h3>Graduated with honors</h3>
+          <p>Finished senior high on the honor roll.</p>
+        </div>
+      </li>
+      <li class="t-item reveal">
+        <span class="t-dot" aria-hidden="true">&#127891;</span>
+        <div class="t-card">
+          <div class="t-pic"><img src="photos/story-3.png" alt="" loading="lazy" onerror="this.remove()"><span>photo 3<br>photos/story-3.png</span></div>
+          <p class="t-date">2025</p>
+          <h3>Started BS Information Technology</h3>
+          <p>Began my IT journey at Davao del Norte State College.</p>
+        </div>
+      </li>
+      <li class="t-item reveal">
+        <span class="t-dot" aria-hidden="true">&#128187;</span>
+        <div class="t-card">
+          <div class="t-pic"><img src="photos/story-4.png" alt="" loading="lazy" onerror="this.remove()"><span>photo 4<br>photos/story-4.png</span></div>
+          <p class="t-date">June 2026</p>
+          <h3>First projects on GitHub</h3>
+          <p>Shared my Enrollment Management System, Once Lost, Now Found and the Yogu website.</p>
+        </div>
+      </li>
+      <li class="t-item reveal">
+        <span class="t-dot" aria-hidden="true">&#10024;</span>
+        <div class="t-card">
+          <div class="t-pic"><img src="photos/story-5.png" alt="" loading="lazy" onerror="this.remove()"><span>photo 5<br>photos/story-5.png</span></div>
+          <p class="t-date">December 2026</p>
+          <h3>Built BAKR</h3>
+          <p>A scholarship matching system that helps DNSC students find scholarships they qualify for.</p>
+        </div>
+      </li>
+      <li class="t-item next reveal">
+        <span class="t-dot" aria-hidden="true">?</span>
+        <div class="t-card">
+          <div class="t-pic"><img src="photos/story-6.png" alt="" loading="lazy" onerror="this.remove()"><span>photo 6<br>photos/story-6.png</span></div>
+          <p class="t-date">Next chapter</p>
+          <h3>Your project, maybe?</h3>
+          <p>I'm open to collaborations and new opportunities. <a href="#contact">Let's talk!</a></p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= PROJECTS: the code book ================= -->
+  <section id="projects">
+    <h2 class="reveal">My projects</h2>
+    <div class="book-wrap reveal">
+      <div class="book closed" aria-label="The Code Book, a flip book of my projects"></div>
+    </div>
+    <div class="book-ctrl">
+      <button class="gem small" type="button" data-flip="-1">&#9664; Previous page</button>
+      <span class="book-page" aria-live="polite">Cover</span>
+      <button class="gem small" type="button" data-flip="1">Next page &#9654;</button>
+    </div>
+    <noscript>
+      <ul class="paper">
+        <li><a href="https://github.com/MsAbella-27/BAKR_v3">BAKR scholarship matching</a></li>
+        <li><a href="https://github.com/MsAbella-27/Enrollment-Management-System">Enrollment Management System</a></li>
+        <li><a href="https://github.com/MsAbella-27/Lost-And-Found-System">Once Lost, Now Found</a></li>
+        <li><a href="https://github.com/MsAbella-27/Yogu-Website">Yogu website</a></li>
+      </ul>
+    </noscript>
+  </section>
+
+  <!-- ================= PHOTO DUMP ================= -->
+  <section id="photos">
+    <h2 class="reveal">Photo dump</h2>
+    <div class="line reveal">
+      <figure class="clip slot" data-file="photos/me-2.png"><img src="photos/me-2.png" alt="Photo of Rochelle" onerror="this.parentElement.classList.add('missing')"><figcaption>first day of college</figcaption></figure>
+      <figure class="clip slot" data-file="photos/me-3.png"><img src="photos/me-3.png" alt="Photo of Rochelle" onerror="this.parentElement.classList.add('missing')"><figcaption>coffee break</figcaption></figure>
+      <figure class="clip slot" data-file="photos/me-4.png"><img src="photos/me-4.png" alt="Photo of Rochelle" onerror="this.parentElement.classList.add('missing')"><figcaption>defense day</figcaption></figure>
+      <figure class="clip slot" data-file="photos/me-5.png"><img src="photos/me-5.png" alt="Photo of Rochelle" onerror="this.parentElement.classList.add('missing')"><figcaption>with the team</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <h2 class="reveal">Let's work together</h2>
+    <p class="sub hand contact-sub reveal">get in, loser. we're building apps &#9829;</p>
+
+    <div class="contact-grid">
+
+      <!-- Left: who I am and how to reach me -->
+      <div class="c-card reveal">
+        <p class="avail"><span class="avail-dot" aria-hidden="true"></span> Open to new opportunities and collaborations</p>
+
+        <h3>How I can help</h3>
+        <ul class="help">
+          <li><span class="help-ico" aria-hidden="true">&#128421;&#65039;</span><div><b>Websites and front-end</b><br>Responsive pages with HTML, CSS and Bootstrap</div></li>
+          <li><span class="help-ico" aria-hidden="true">&#128452;&#65039;</span><div><b>Database-driven systems</b><br>Apps in PHP and Java backed by MySQL</div></li>
+          <li><span class="help-ico" aria-hidden="true">&#127912;</span><div><b>UI design and graphics</b><br>Mockups and visuals in Figma and Canva</div></li>
+          <li><span class="help-ico" aria-hidden="true">&#127916;</span><div><b>Photo and video editing</b><br>Clean edits and short videos in CapCut</div></li>
+        </ul>
+
+        <dl class="facts">
+          <div><dt>Studying</dt><dd>BS Information Technology, DNSC</dd></div>
+          <div><dt>Based in</dt><dd>Philippines</dd></div>
+          <div><dt>Replies</dt><dd>Usually within a day</dd></div>
+        </dl>
+
+        <!-- Replace the phone number below with yours (both the href and the text) -->
+        <div class="reach">
+          <a class="reach-btn" href="mailto:abella.rochelle@dnsc.edu.ph">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span><small>Email</small>abella.rochelle@dnsc.edu.ph</span>
+          </a>
+          <a class="reach-btn" href="tel:+639000000000">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+            <span><small>Phone</small>+63 900 000 0000</span>
+          </a>
+          <a class="reach-btn" href="https://github.com/MsAbella-27" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span><small>GitHub</small>MsAbella-27</span>
+          </a>
+          <a class="reach-btn" href="https://www.facebook.com/rochelle.abella.749663/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+            <span><small>Facebook</small>Rochelle Abella</span>
+          </a>
+        </div>
+        <div class="c-actions">
+          <button class="gem small copy" type="button" data-copy="abella.rochelle@dnsc.edu.ph">Copy email</button>
+          <a class="gem small resume" href="resume.pdf" download hidden>Download resume</a>
+        </div>
+      </div>
+
+      <!-- Right: message form, opens the visitor's email app -->
+      <form class="msg reveal">
+        <div class="msg-bar"><span>new message</span><span aria-hidden="true">&#8211; &#9633; &#215;</span></div>
+        <div class="msg-body">
+          <label>Your name <input name="name" required autocomplete="name" placeholder="Regina George"></label>
+          <label>Your email <input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+          <label>What's it about?
+            <select name="topic">
+              <option>Internship or job opportunity</option>
+              <option>Project or freelance work</option>
+              <option>Collaboration</option>
+              <option>Just saying hi</option>
+            </select>
+          </label>
+          <label>Message <textarea name="message" rows="6" required placeholder="Tell me about your idea..."></textarea></label>
+          <button class="gem" type="submit">Send message &#9829;</button>
+          <p class="msg-note">This opens your email app with your message ready to send.</p>
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>Made with love (and too much coffee) by Rochelle Abella</footer>
+
+<!-- Project details window -->
+<dialog id="project-modal" class="modal" aria-labelledby="pm-title">
+  <button class="close" type="button" data-close aria-label="Close">&times;</button>
+  <div class="pm-grid">
+    <div class="pm-gallery">
+      <button class="pm-stage" type="button" aria-label="Show next picture">
+        <img alt="">
+      </button>
+      <div class="pm-nav">
+        <button class="gem small" type="button" data-step="-1" aria-label="Previous picture">&#9664;</button>
+        <span class="pm-dots" aria-hidden="true"></span>
+        <button class="gem small" type="button" data-step="1" aria-label="Next picture">&#9654;</button>
+      </div>
+      <p class="pm-hint">Click the picture to see the next one</p>
+    </div>
+    <div class="pm-info paper">
+      <h3 id="pm-title"></h3>
+      <p class="pm-date"></p>
+      <p class="pm-desc"></p>
+      <p><span class="label">Team:</span> <span class="pm-members"></span></p>
+      <p><span class="label">Built with:</span> <span class="pm-built"></span></p>
+      <a class="gem pm-link" target="_blank" rel="noopener">View code on GitHub</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- Mini game window -->
+<dialog id="game-modal" class="modal game" aria-labelledby="gm-title">
+  <button class="close" type="button" data-close aria-label="Close">&times;</button>
+  <h3 id="gm-title"></h3>
+  <p class="gm-help"></p>
+  <div class="gm-body"></div>
+  <p class="gm-status" aria-live="polite"></p>
+</dialog>
+
+<script src="js/games.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
