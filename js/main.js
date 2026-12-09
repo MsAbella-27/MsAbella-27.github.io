@@ -8,7 +8,7 @@ const PROJECTS = [
     id: 'bakr',
     title: 'BAKR scholarship matching',
     date: 'December 2026',
-    members: ['Rochelle Abella', 'ctrl-shift-karlu (add full name)'],
+    members: ['Rochelle Abella', 'Karl Angelo Gabaes'],
     built: 'PHP, MySQL, Gemini AI',
     desc: 'A scholarship matching and monitoring system for Davao del Norte State College. Students fill in one form, and BAKR shows which scholarships they are likely eligible for, what is missing and which documents to prepare. Scholarship providers can manage applicants, scholars and stipends.',
     link: 'https://github.com/MsAbella-27/BAKR_v3',
