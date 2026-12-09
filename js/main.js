@@ -13,7 +13,7 @@ const PROJECTS = [
     desc: 'A scholarship matching and monitoring system for Davao del Norte State College. Students fill in one form, and BAKR shows which scholarships they are likely eligible for, what is missing and which documents to prepare. Scholarship providers can manage applicants, scholars and stipends.',
     link: 'https://github.com/MsAbella-27/BAKR_v3',
     isNew: true,
-    gallery: ['projects/bakr-1.png', 'projects/bakr-2.png', 'projects/bakr-3.png']
+    gallery: ['projects/bakr-1.png', 'projects/bakr-2.png']
   },
   {
     id: 'enroll',
@@ -23,17 +23,7 @@ const PROJECTS = [
     built: 'Java, Swing, MySQL',
     desc: 'A desktop app for a school called Abbaropia University. It handles student registration, course enrollment and school records.',
     link: 'https://github.com/MsAbella-27/Enrollment-Management-System',
-    gallery: ['WelcomeFrame.png', 'projects/enroll-2.png', 'projects/enroll-3.png']
-  },
-  {
-    id: 'lost',
-    title: 'Once Lost, Now Found',
-    date: 'June 2026',
-    members: ['Rochelle D. Abella', 'Ashley D. Piamonte', 'Erika Leen M. Robles'],
-    built: 'Java',
-    desc: 'A retrieval and claim tracking system for misplaced items, made as a final project for the Institute of Computing. Students report lost items and track them until they are claimed.',
-    link: 'https://github.com/MsAbella-27/Lost-And-Found-System',
-    gallery: ['File.png', 'projects/lost-2.png', 'projects/lost-3.png']
+    gallery: ['projects/enroll-1.png', 'projects/enroll-2.png', 'projects/enroll-3.png', 'projects/enroll-4.png', 'projects/enroll-5.png', 'projects/enroll-6.png', 'projects/enroll-7.png', 'projects/enroll-8.png', 'projects/enroll-9.png']
   },
   {
     id: 'yogu',
@@ -44,6 +34,20 @@ const PROJECTS = [
     desc: 'A front-end website for a yogurt drink shop, with a home page, menu, about page and reviews.',
     link: 'https://github.com/MsAbella-27/Yogu-Website',
     gallery: ['Yogu.png', 'projects/yogu-2.png', 'projects/yogu-3.png']
+  }
+];
+
+/* Papers: shown as a grid under the book. Same fields as projects. */
+const PAPERS = [
+  {
+    id: 'lost',
+    title: 'Once Lost, Now Found',
+    date: 'June 2026',
+    members: ['Rochelle D. Abella', 'Ashley D. Piamonte', 'Erika Leen M. Robles'],
+    built: 'Java',
+    desc: 'A retrieval and claim tracking system for misplaced items, made as a final project for the Institute of Computing. Students report lost items and track them until they are claimed.',
+    link: 'https://github.com/MsAbella-27/Lost-And-Found-System',
+    gallery: ['File.png', 'projects/lost-2.png', 'projects/lost-3.png']
   }
 ];
 
@@ -537,3 +541,21 @@ if (window.IntersectionObserver) {
     if (e.isIntersecting && !opened) { opened = true; o.disconnect(); setTimeout(() => { if (page === 0 && !flat.matches) flip(1); }, 600); }
   }), { threshold: 0.5 }).observe(book);
 }
+
+// papers grid
+(function () {
+  const grid = document.querySelector('.pp-grid');
+  if (!grid) return;
+  PAPERS.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pp-card';
+    b.innerHTML = '<span class="pp-pic"><img src="' + p.gallery[0] + '" alt="" onerror="this.remove()"><span>add a picture:<br>' + p.gallery[0] + '</span></span>'
+      + '<span class="pp-date">' + p.date + '</span><b>' + p.title + '</b><span class="pp-by">' + p.members.join(', ') + '</span><span class="pp-open">Read more</span>';
+    b.addEventListener('click', () => { Sfx.click && Sfx.click(); openProject(p); });
+    grid.appendChild(b);
+  });
+  const soon = document.createElement('div');
+  soon.className = 'pp-card soon';
+  soon.innerHTML = '<span class="pp-pic"><span>more papers<br>coming soon &#9829;</span></span>';
+  grid.appendChild(soon);
+})();

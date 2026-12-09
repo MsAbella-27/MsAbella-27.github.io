@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A pink rocket taking off from a new project window">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4d1626"/><stop offset="1" stop-color="#140609"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3d7f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3d7f" stop-opacity="0"/></radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc2d6"/><stop offset="1" stop-color="#ff7aa5"/></linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="230" r="230" fill="url(#glow)"/>
+  <g fill="#ffe9a8"><path d="M90 70l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path d="M700 90l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M640 330l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M150 330l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
+  <g fill="#ff3d7f"><path d="M230 60c0-10 16-10 16 2 0 10-16 20-16 20s-16-10-16-20c0-12 16-12 16-2z" transform="translate(30 -10)"/><path d="M230 60c0-10 16-10 16 2 0 10-16 20-16 20s-16-10-16-20c0-12 16-12 16-2z" transform="translate(470 260) scale(.8)"/></g>
+  <!-- new project window -->
+  <g>
+    <rect x="215" y="235" width="370" height="170" rx="16" fill="#2a0f17" stroke="#ff9fbd" stroke-width="3"/>
+    <rect x="215" y="235" width="370" height="34" rx="16" fill="#ff3d7f"/><rect x="215" y="253" width="370" height="16" fill="#ff3d7f"/>
+    <circle cx="239" cy="252" r="6" fill="#fff3f2"/><circle cx="259" cy="252" r="6" fill="#ffe9a8"/><circle cx="279" cy="252" r="6" fill="#fff3f2" opacity=".6"/>
+    <text x="400" y="352" font-family="Georgia, serif" font-size="30" font-weight="700" text-anchor="middle" fill="#fff0f3">new project.php</text>
+    <text x="400" y="384" font-family="Georgia, serif" font-size="18" text-anchor="middle" fill="#ff9fbd">your idea goes here &#9829;</text>
+    <rect x="360" y="285" width="80" height="34" rx="10" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-dasharray="8 6"/>
+    <path d="M400 293v18M391 302h18" stroke="#ffe9a8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- rocket -->
+  <g transform="rotate(18 400 150)">
+    <path d="M400 30c34 36 44 90 36 142h-72c-8-52 2-106 36-142z" fill="url(#body)" stroke="#fff3f2" stroke-width="4"/>
+    <circle cx="400" cy="100" r="20" fill="#2a0f17" stroke="#fff3f2" stroke-width="4"/><circle cx="394" cy="94" r="6" fill="#ff9fbd"/>
+    <path d="M364 150l-34 40 40-8zM436 150l34 40-40-8z" fill="#ff3d7f" stroke="#fff3f2" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M382 172h36l-18 52z" fill="#ffe9a8"/><path d="M391 172h18l-9 30z" fill="#fff3f2"/>
+  </g>
+</svg>
